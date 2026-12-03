@@ -1,0 +1,40 @@
+import asyncio
+from aiogram import Bot, Dispatcher, types
+from aiogram.filters import Command
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
+
+# Вставьте токен от BotFather
+TOKEN = "ВАШ_ТОКЕН_ОТ_BOTFATHER"
+
+# Вставьте ссылку на ваш GitHub Pages
+WEBAPP_URL = "https://github.io"
+
+bot = Bot(token=TOKEN)
+dp = Dispatcher()
+
+
+@dp.message(Command("start", "schedule"))
+async def cmd_start(message: types.Message):
+    keyboard = InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(
+                    text="📅 Открыть расписание",
+                    web_app=WebAppInfo(url=WEBAPP_URL)
+                )
+            ]
+        ]
+    )
+    
+    await message.answer(
+        "Привет! Нажми на кнопку ниже, чтобы открыть интерактивный виджет с расписанием пар и звонков:",
+        reply_markup=keyboard
+    )
+
+
+async def main():
+    await dp.start_polling(bot)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
